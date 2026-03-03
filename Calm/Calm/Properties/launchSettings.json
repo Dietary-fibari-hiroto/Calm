@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Calm (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Calm (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
