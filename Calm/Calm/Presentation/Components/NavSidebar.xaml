@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Calm.Presentation.Components.NavSidebar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Calm.Presentation.Components"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:converter="using:Calm.Presentation.Converters"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <converter:BoolToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
+        
+
+        <StackPanel Grid.Column="0" Orientation="Vertical" Padding="10"
+                    Background="{StaticResource BgAbyssBrush}"
+                    Width="240"
+                    Height="Auto"
+                    Spacing="{StaticResource Text2Xl}"
+                    >
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch" Spacing="8">
+                <Image Source="/Assets/Images/echo_icon_white.png" Width="50" Height="50"/>
+                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                    <TextBlock Text="Calm" FontSize="{StaticResource Text2Xl}" Foreground="{StaticResource InkWarmBrush}" />
+                    <TextBlock Text="DAWN Calm memo" FontSize="{StaticResource TextXs}" Foreground="{StaticResource TextMutedBrush}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Border BorderBrush="{StaticResource InkGlowBrush}" BorderThickness="1" CornerRadius="8" Opacity="0.6" >
+                <Button HorizontalAlignment="Stretch" Padding="0,10">
+               
+                    <StackPanel Orientation="Horizontal" Spacing="{StaticResource TextBase}">
+                        <FontIcon Foreground="{StaticResource InkWarmBrush}" Glyph="&#xE710;"/>
+                        <TextBlock Foreground="{StaticResource InkWarmBrush}" Text="新しいメモ" FontSize="{StaticResource TextS}"/>
+                    </StackPanel>
+                
+                </Button>
+            </Border>
+
+            <StackPanel Orientation="Vertical" Spacing="3">
+
+                <local:DirectoryButton Title="すべてのメモ" IconValue="&#xE737;" />
+                <local:DirectoryButton Title="お気に入り" IconValue="&#xE735;" />
+                <local:DirectoryButton Title="アーカイブ" IconValue="&#xE7b8;" />
+                <local:DirectoryButton Title="ゴミ箱" IconValue="&#xE74d;" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

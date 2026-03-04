@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Calm.Presentation.Components.DirectoryButton"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Calm.Presentation.Components"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+
+    <Button Command="{Binding Command, RelativeSource={RelativeSource Mode=TemplatedParent}}" HorizontalContentAlignment="Stretch" HorizontalAlignment="Stretch" Background="Transparent" BorderBrush="Transparent" Padding="10,8">
+        <Button.Resources>
+            <SolidColorBrush x:Key="ButtonBackground" Color="Transparent"/>
+            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{StaticResource BgHover}"/>
+        </Button.Resources>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Spacing="{StaticResource TextBase}">
+                <FontIcon Glyph="{x:Bind IconValue,Mode=OneWay}" Width="20" Height="20" />
+                <TextBlock Text="{x:Bind Title,Mode=OneWay}" />
+            </StackPanel>
+
+            <Border Grid.Column="2" Background="{StaticResource BgSurface}" CornerRadius="3" Padding="8 0" >
+                <TextBlock Foreground="{StaticResource TextSecondaryBrush}" Text="8" FontSize="{StaticResource TextXs}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+        </Grid>
+    </Button>
+</UserControl>
